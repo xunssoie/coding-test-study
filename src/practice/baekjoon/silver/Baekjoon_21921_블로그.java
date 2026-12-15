@@ -13,28 +13,28 @@ public class Baekjoon_21921_블로그 {
         int N = Integer.parseInt(st.nextToken());
         int X = Integer.parseInt(st.nextToken());
 
-        st = new StringTokenizer(br.readLine());
+        int[] list = new int[N];
 
-        int[] a = new int[N];
+        st = new StringTokenizer(br.readLine());
         for(int i = 0; i < N; i++){
-            a[i] = Integer.parseInt(st.nextToken());
+            list[i] = Integer.parseInt(st.nextToken());
         }
 
         int left = 0; int right = left + X - 1;
         int sum = 0;
 
         for(int i = left; i <= right; i++){
-            sum += a[i];
+            sum += list[i];
         }
         int max = sum;
         int count = 1;
 
         while(right < N-1){
-            sum -= a[left];
+            sum -= list[left];
             left++;
 
             right++;
-            sum += a[right];
+            sum += list[right];
 
             if(sum >= max){
                 if(sum == max){
