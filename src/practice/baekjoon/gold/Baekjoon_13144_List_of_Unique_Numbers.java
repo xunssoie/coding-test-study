@@ -9,27 +9,26 @@ public class Baekjoon_13144_List_of_Unique_Numbers {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         int N = Integer.parseInt(br.readLine());
-        int[] a = new int[N];
+        int[] list = new int[N];
         int[] count = new int[100001];
 
         StringTokenizer st = new StringTokenizer(br.readLine());
         for(int i = 0; i < N; i++){
-            a[i] = Integer.parseInt(st.nextToken());
+            list[i] = Integer.parseInt(st.nextToken());
         }
 
-        int left = 0;
-        int right = 0;
+        int left = 0; int right = 0;
         long total = 0;
 
         while(left < N && right < N){
-            int item = a[right];
+            int cur = list[right];
 
-            if(count[item] == 0){
-                count[item]++;
+            if(count[cur] == 0){
+                count[cur]++;
                 right++;
             }else{
                 total += right - left;
-                count[a[left]]--;
+                count[list[left]]--;
 
                 left++;
             }
