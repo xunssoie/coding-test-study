@@ -49,6 +49,7 @@ public class SWEA_1961_숫자_배열_회전 {
 
     private static int[][] rotate(int[][] map, int N){
         int[][] r = new int[N][N];
+        // 시계 방향으로 90도 회전하면 원본의 i번째 열을 아래에서 위로 읽은 값이 결과의 i번째 행
         for(int i = 0; i < N; i++){
             for(int j = 0; j < N; j++){
                 r[i][j] = map[N-1-j][i];
